@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Mohit Nath — Portfolio</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --glass: rgba(255,255,255,0.08);
+      --glass-soft: rgba(255,255,255,0.04);
+      --border: rgba(255,255,255,0.08);
+      --accent: #4aa3ff;
+      --muted: rgba(255,255,255,0.85);
+      --max-width: 1200px;
+    }
+
+    *{box-sizing:border-box}
+
+    body{
+      margin:0;
+      font-family:Inter, system-ui, sans-serif;
+      color:#fff;
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      padding:40px 20px;
+      position:relative;
+      overflow-x:hidden;
+      background: radial-gradient(1200px 600px at 20% -10%, #0e456b, transparent),
+                  radial-gradient(1000px 500px at 90% 10%, #083a5e, transparent),
+                  linear-gradient(180deg,#041a2b,#0b3550,#114b72);
+    }
+
+    body::before{
+      content:"";
+      position:absolute;
+      top:0; left:0; right:0; bottom:0;
+      background:url('./bg.jpg') center / cover no-repeat;
+      filter:blur(14px) brightness(0.95) saturate(120%);
+      z-index:-2;
+    }
+
+    body::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(180deg,rgba(0,0,0,0.25),rgba(0,0,0,0.35));
+      z-index:-1;
+    }
+
+    .container{
+      width:100%;
+      max-width:var(--max-width);
+      display:grid;
+      grid-template-columns: 320px 1fr;
+      gap:28px;
+      align-items:start;
+    }
+
+    .card,
+    .panel{
+      background:linear-gradient(180deg,var(--glass),var(--glass-soft));
+      border:1px solid var(--border);
+      border-radius:20px;
+      backdrop-filter:blur(10px);
+      box-shadow:0 30px 80px rgba(0,0,0,0.55);
+    }
+
+    .panel{padding:26px}
+    .content{display:flex;flex-direction:column;gap:28px}
+
+    .profile-pic{
+      width:110px;height:110px;border-radius:50%;object-fit:cover;
+      display:block;margin:0 auto 16px;border:2px solid var(--border)
+    }
+    .name{text-align:center;font-weight:700;font-size:1.05rem}
+    .role{text-align:center;font-size:.9rem;opacity:.9;margin-top:4px}
+    .location{text-align:center;font-size:.8rem;opacity:.7;margin-top:6px}
+
+    .badges{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
+    .badge{font-size:.75rem;padding:7px 10px;border-radius:999px;background:rgba(255,255,255,0.06);border:1px solid var(--border)}
+
+    .contact{display:flex;justify-content:center;gap:12px;margin-top:22px}
+    .contact a{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:14px;background:rgba(255,255,255,0.06);border:1px solid var(--border);color:#fff;text-decoration:none;font-size:.85rem}
+    .icon{width:18px;height:18px}
+
+    .section{padding:26px}
+    h2{margin:0 0 14px;font-size:1.1rem}
+    .lead{color:var(--muted);line-height:1.55}
+
+    .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+    .skill{padding:18px;border-radius:16px;background:rgba(255,255,255,0.05);border:1px solid var(--border)}
+    .skill strong{font-size:.85rem}
+    .meter{height:8px;margin-top:10px;background:rgba(255,255,255,0.12);border-radius:999px;overflow:hidden}
+    .meter span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#2f7edb)}
+
+    .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+    .project{padding:22px;border-radius:18px;background:rgba(255,255,255,0.05);border:1px solid var(--border)}
+    .project h3{margin:0 0 8px;font-size:1rem}
+    .tag{display:inline-block;font-size:.7rem;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,0.08);margin-bottom:10px}
+    .project p{font-size:.85rem;color:var(--muted);line-height:1.45}
+    .actions{margin-top:12px}
+    .btn{padding:8px 14px;border-radius:12px;font-size:.8rem;font-weight:600;color:#fff;text-decoration:none;background:rgba(255,255,255,0.07);border:1px solid var(--border)}
+
+    footer{padding:18px 26px;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);display:flex;justify-content:space-between}
+
+    @media(max-width:900px){
+      .container{grid-template-columns:1fr}
+      body{padding:24px 14px}
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <aside class="panel">
+    <img src="p.png" class="profile-pic" alt="Profile">
+    <div class="name">Mohit Nath</div>
+    <div class="role">BTech CSE • Machine Learning Aspirant</div>
+    <div class="location">Jaipur, Rajasthan • Batch of 2027</div>
+
+    <div class="badges">
+      <span class="badge">Python</span>
+      <span class="badge">Data Science</span>
+      <span class="badge">Machine Learning</span>
+      <span class="badge">Java</span>
+      <span class="badge">MS Office</span>
+      <span class="badge">Git</span>
+    </div>
+
+    <div class="contact">
+      <a href="#" target="_blank"><img src="l.png" class="icon">LinkedIn</a>
+      <a href="mailto:mohitnath1603@gmail.com"><img src="e.png" class="icon">Email</a>
+    </div>
+  </aside>
+
+  <main class="content">
+
+    <section class="card section">
+      <h2>About</h2>
+      <p class="lead">BTech Computer Science student focused on Data Science, Machine Learning and AI. Experienced in Python-based data analysis, model building and end-to-end ML pipelines. I turn raw data into actionable insights and production-ready models.</p>
+    </section>
+
+    <section class="card section">
+      <h2>Skills</h2>
+      <div class="skills">
+        <div class="skill"><strong>Python</strong><div class="meter"><span style="width:92%"></span></div></div>
+        <div class="skill"><strong>Machine Learning</strong><div class="meter"><span style="width:86%"></span></div></div>
+        <div class="skill"><strong>Data Analysis</strong><div class="meter"><span style="width:88%"></span></div></div>
+        <div class="skill"><strong>Java Programming</strong><div class="meter"><span style="width:76%"></span></div></div>
+        <div class="skill"><strong>MS Office Suite</strong><div class="meter"><span style="width:80%"></span></div></div>
+      </div>
+    </section>
+
+    <footer class="card">
+      <span>© Mohit Nath • Amity University Jaipur</span>
+      <span>mohitnath1603@gmail.com</span>
+    </footer>
+
+  </main>
+</div>
+
+</body>
+</html>
